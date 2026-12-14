@@ -9,3 +9,7 @@ def read_root():
 @app.get('/test')
 def read_test(name: str, age: int = 1):    
     return f'name: {name}, age: {age}'
+
+@app.get("/greeting/{name}")
+def greeting(name: str):
+    return {"message": f"Hello, {name}!"}
