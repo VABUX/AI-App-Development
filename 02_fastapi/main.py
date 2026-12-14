@@ -14,5 +14,7 @@ def read_test(name: str, age: int = 1):
 
 
 @app.get("/test/{city}")
-def read_test_city(city: str):
-    return f"Welcome to {city}"
+def read_test_city(city: str, name: str = ""):
+    if name != "":
+        name = f", {name}"
+    return f"Welcome to {city}{name}"
