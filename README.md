@@ -42,3 +42,5 @@ Once running, open:
 - **Root endpoint**: http://127.0.0.1:8000/
 - **Query endpoint**: http://127.0.0.1:8000/test?name=Alice&age=30
 - **Interactive API docs (Swagger UI)**: http://127.0.0.1:8000/docs
+
+## Dev branch deployed
