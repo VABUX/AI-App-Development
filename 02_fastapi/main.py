@@ -1,4 +1,5 @@
 import fastapi
+from pydantic import BaseModel
 
 app = fastapi.FastAPI() 
 
@@ -13,3 +14,21 @@ def read_test(name: str, age: int = 1):
 @app.get("/greeting/{name}")
 def greeting(name: str):
     return {"message": f"Hello, {name}!"}
+
+class InputText(BaseModel):
+    text: str
+
+@app.post("/text")
+def create_text(input_text: InputText):
+    new_text = input_text.text.upper()
+    return {"message": new_text}
+
+@app.post("/translate")
+def translate_text(input_text: InputText):
+    new_text = input_text.text
+    x = "aeiou"  
+    y = "uoiea"
+    z = "!,.?:"
+    mytable = str.maketrans(x, y, z)
+    # mytable = str.maketrans("A", "E")
+    return {"message": new_text.translate(mytable)}
