@@ -7,7 +7,10 @@ Hands-on projects and exercises for building AI applications with Python and Fas
 ```text
 .
 ├── 02_fastapi/
-│   └── main.py          # Sample FastAPI application
+│   ├── main.py          # Sample FastAPI application
+│   ├── llm_call.py      # LLM (OpenRouter) estimate endpoint
+│   └── .env.example     # Template for your local .env
+│   └── llm_call.py      # FastAPI app that calls an LLM for a real estate estimation
 ├── .gitignore
 ├── README.md
 └── requirements.txt     # Python dependencies
@@ -29,6 +32,18 @@ Hands-on projects and exercises for building AI applications with Python and Fas
    ```zsh
    pip install -r requirements.txt
    ```
+
+4. **Create a local `.env` file with your API key**:
+
+   The LLM endpoint (`llm_call.py`) needs an OpenRouter API key. Copy the example file and add your own key:
+   ```zsh
+   cp 02_fastapi/.env.example 02_fastapi/.env
+   ```
+   Then edit `02_fastapi/.env` and set your key, as shown in `.env.example`:
+   ```text
+   OPENROUTER_API_KEY=your_api_key_here
+   ```
+   The `.env` file is local only and must not be committed.
 
 ## Running the FastAPI App
 
