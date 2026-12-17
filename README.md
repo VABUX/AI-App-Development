@@ -36,6 +36,7 @@ From the project root (with `.venv` activated):
 
 ```zsh
 uvicorn main:app --app-dir 02_fastapi --reload
+uvicorn llm_call:app --app-dir 02_fastapi --reload
 ```
 
 Once running, open:
